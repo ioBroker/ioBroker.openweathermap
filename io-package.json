@@ -368,7 +368,7 @@
       "common": {
         "name": "Feel temperature for today",
         "type": "number",
-        "role": "value.temperature.feel",
+        "role": "value.temperature.feelslike",
         "read": true,
         "write": false,
         "unit": "°C",
@@ -461,7 +461,7 @@
       "common": {
         "name": "Actual wind direction",
         "type": "string",
-        "role": "value.direction.wind",
+        "role": "weather.direction.wind",
         "unit": "",
         "read": true,
         "write": false,
@@ -497,7 +497,7 @@
       "common": {
         "name": "Actual wind gust",
         "type": "number",
-        "role": "value.gust.wind",
+        "role": "value.speed.wind.gust",
         "read": true,
         "write": false,
         "unit": "m/s",
@@ -601,7 +601,7 @@
       "common": {
         "name": "Actual rain and snow precipitation level",
         "type": "number",
-        "role": "weather.precipitation",
+        "role": "value.precipitation",
         "read": true,
         "write": false,
         "unit": "mm",
@@ -619,7 +619,7 @@
       "common": {
         "name": "Rain precipitation level",
         "type": "number",
-        "role": "weather.precipitation.rain",
+        "role": "value.rain",
         "read": true,
         "write": false,
         "unit": "mm",
@@ -638,7 +638,7 @@
       "common": {
         "name": "Snow precipitation level",
         "type": "number",
-        "role": "weather.precipitation.snow",
+        "role": "value.snow",
         "read": true,
         "write": false,
         "unit": "mm",
@@ -762,7 +762,7 @@
       "common": {
         "name": "Forecast of temperature",
         "type": "number",
-        "role": "value.temperature.feel.forecast.0",
+        "role": "value.temperature.feelslike.forecast.0",
         "read": true,
         "write": false,
         "unit": "°C",
@@ -819,7 +819,7 @@
       "common": {
         "name": "Forecast clouds",
         "type": "number",
-        "role": "value.clouds.forecast.0",
+        "role": "value.clouds",
         "unit": "%",
         "read": true,
         "write": false,
@@ -838,7 +838,7 @@
       "common": {
         "name": "Forecast of rain and snow precipitation level",
         "type": "number",
-        "role": "weather.precipitation.forecast.0",
+        "role": "value.precipitation.forecast.0",
         "read": true,
         "write": false,
         "unit": "mm",
@@ -856,7 +856,7 @@
       "common": {
         "name": "Forecast of rain precipitation level",
         "type": "number",
-        "role": "weather.precipitation.rain.forecast.0",
+        "role": "value.rain",
         "read": true,
         "write": false,
         "unit": "mm",
@@ -875,7 +875,7 @@
       "common": {
         "name": "Forecast of snow precipitation level",
         "type": "number",
-        "role": "weather.precipitation.snow.forecast.0",
+        "role": "value.snow",
         "read": true,
         "write": false,
         "unit": "mm",
@@ -911,7 +911,7 @@
       "common": {
         "name": "Forecast for wind direction",
         "type": "string",
-        "role": "value.direction.wind.forecast.0",
+        "role": "weather.direction.wind.forecast.0",
         "unit": "",
         "read": true,
         "write": false,

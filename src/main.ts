@@ -296,12 +296,16 @@ class Openweathermap extends Adapter {
                             this.log.debug(`Wind direction value: ${this.lastWindAngle}, task.id: ${task.id}`);
                         }
                         if (task.obj) {
+                            const expectedRole =
+                                typeof task.day === 'number'
+                                    ? task.obj.common.role.replace(/\.\d+$/, `.${task.day}`)
+                                    : task.obj.common.role;
                             let obj = (await this.getObjectAsync(task.id)) as ioBroker.StateObject | null;
                             if (!obj) {
                                 this.log.debug(`Object ${task.id} not found, creating it`);
                                 obj = JSON.parse(JSON.stringify(task.obj));
                                 obj!._id = task.id;
-                                obj!.common.role = obj!.common.role.replace(/\.\d+$/, `.${task.day}`);
+                                obj!.common.role = expectedRole;
                                 await this.setObjectAsync(task.id, obj!);
                                 if (tempId === 'windDirectionText') {
                                     await this.setStateAsync(
@@ -316,6 +320,9 @@ class Openweathermap extends Adapter {
                                     await this.setStateAsync(task.id, task.val, true);
                                 }
                             } else {
+                                if (obj.common.role !== expectedRole) {
+                                    await this.extendObjectAsync(task.id, { common: { role: expectedRole } });
+                                }
                                 if (tempId === 'windDirectionText') {
                                     await this.setStateAsync(
                                         task.id,

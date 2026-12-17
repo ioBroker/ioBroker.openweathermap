@@ -10,7 +10,7 @@
         "@iobroker/json-config": "^10.1.27",
         "@iobroker/types": "^7.2.5",
         "@mui/icons-material": "^9.5.0",
-        "@mui/material": "^9.5.0",
+        "@mui/material": "^9.6.0",
         "@module-federation/runtime": "^2.9.7",
         "@module-federation/vite": "^1.23.11",
         "@types/react": "^19.3.3",

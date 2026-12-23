@@ -153,6 +153,36 @@ function isPlainApiKey(value: string): boolean {
     return /^[0-9a-zA-Z]+$/.test(value);
 }
 
+/** Names of the folders with the forecast, `%s` is the number of the day or of the period */
+const FOLDER_NAMES: Record<'day' | 'period', Record<ioBroker.Languages, string>> = {
+    day: {
+        en: 'Forecast for day %s',
+        de: 'Vorhersage für Tag %s',
+        ru: 'Прогноз на день %s',
+        pt: 'Previsão para o dia %s',
+        nl: 'Voorspelling voor dag %s',
+        fr: 'Prévisions pour le jour %s',
+        it: 'Previsione per il giorno %s',
+        es: 'Previsión para el día %s',
+        pl: 'Prognoza na dzień %s',
+        uk: 'Прогноз на день %s',
+        'zh-cn': '第 %s 天的预报',
+    },
+    period: {
+        en: 'Forecast for period %s (3 hours)',
+        de: 'Vorhersage für Zeitraum %s (3 Stunden)',
+        ru: 'Прогноз на период %s (3 часа)',
+        pt: 'Previsão para o período %s (3 horas)',
+        nl: 'Voorspelling voor periode %s (3 uur)',
+        fr: 'Prévisions pour la période %s (3 heures)',
+        it: 'Previsione per il periodo %s (3 ore)',
+        es: 'Previsión para el período %s (3 horas)',
+        pl: 'Prognoza na okres %s (3 godziny)',
+        uk: 'Прогноз на період %s (3 години)',
+        'zh-cn': '时段 %s 的预报（3 小时）',
+    },
+};
+
 class Openweathermap extends Adapter {
     declare config: OpenWeatherMapAdapterConfig;
     currentIds: ioBroker.StateObject[] = [];
@@ -167,6 +197,27 @@ class Openweathermap extends Adapter {
             name: 'openweathermap',
             ready: () => this.onReady(),
             unload: (callback: () => void) => this.onUnload(callback),
+        });
+    }
+
+    /**
+     * Create the object above the states of a forecast day or period, if it does not exist yet.
+     *
+     * It is a folder and not a channel on purpose: the states of a period have the roles of day 0, so the type
+     * detector would find a weather forecast of its own in each of the 40 periods if they were channels.
+     *
+     * @param type `day` (summary of a day) or `period` (step of 3 hours)
+     * @param index number of the day or period, starting with 0
+     */
+    async createForecastFolder(type: 'day' | 'period', index: number): Promise<void> {
+        const name: Record<ioBroker.Languages, string> = { ...FOLDER_NAMES[type] };
+        for (const lang of Object.keys(name) as ioBroker.Languages[]) {
+            name[lang] = name[lang].replace('%s', index.toString());
+        }
+        await this.setObjectNotExistsAsync(`forecast.${type}${index}`, {
+            type: 'folder',
+            common: { name },
+            native: {},
         });
     }
 
@@ -555,6 +606,7 @@ class Openweathermap extends Adapter {
         }
 
         this.log.debug(`Process forecast for day ${day}`);
+        await this.createForecastFolder('day', day);
         for (const attr in result) {
             if (!Object.prototype.hasOwnProperty.call(result, attr)) {
                 continue;
@@ -589,6 +641,7 @@ class Openweathermap extends Adapter {
                 sum.push(values);
             }
 
+            await this.createForecastFolder('period', period);
             Object.keys(values).forEach(attr =>
                 this.tasks.push({
                     id: `forecast.period${period}.${attr}`,

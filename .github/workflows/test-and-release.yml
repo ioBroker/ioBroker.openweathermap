@@ -29,7 +29,7 @@ jobs:
         runs-on: ubuntu-latest
 
         steps:
-            - uses: ioBroker/testing-action-check@v2.0.1
+            - uses: ioBroker/testing-action-check@v2.1.0
               with:
                   node-version: '24.x'
                   # package-lock.json is not committed, so setup-node cannot cache

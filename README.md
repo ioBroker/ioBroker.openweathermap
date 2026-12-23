@@ -43,6 +43,7 @@ days (1-6), and optionally the IDs of a real temperature and humidity sensor. Th
 ## Changelog
 
 ### **WORK IN PROGRESS**
+* (@GermanBluefox) Fixed: the folders above the states of the forecast days and periods (`forecast.day1`, `forecast.period0`, ...) were missing, which the health check of admin reported
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 * (@GermanBluefox) Corrected state roles according to the ioBroker role catalogue (#776)
 

@@ -41,8 +41,7 @@ days (1-6), and optionally the IDs of a real temperature and humidity sensor. Th
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-
-### **WORK IN PROGRESS**
+### 2.3.1 (2026-12-23)
 * (@GermanBluefox) Fixed: the folders above the states of the forecast days and periods (`forecast.day1`, `forecast.period0`, ...) were missing, which the health check of admin reported
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`
 * (@GermanBluefox) Corrected state roles according to the ioBroker role catalogue (#776)
@@ -65,9 +64,6 @@ days (1-6), and optionally the IDs of a real temperature and humidity sensor. Th
 ### 2.0.4 (2026-10-22)
 * (@GermanBluefox) Fixed raw translation keys (e.g. openweathermap_Wed) in the widget with vis-2 2.15.x (#750)
 * (@GermanBluefox) The widget requires vis-2 2.20.2 or newer, if vis-2 is installed
-
-### 2.0.3 (2026-10-17)
-* (@GermanBluefox) Updated packages
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

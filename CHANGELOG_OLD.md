@@ -1,4 +1,7 @@
 # Older changes
+## 2.0.3 (2026-10-17)
+* (@GermanBluefox) Updated packages
+
 ## 2.0.2 (2026-10-13)
 * (@GermanBluefox) Updated packages
 * (@GermanBluefox) Admin 7.6.20+ is required. Fixed the build on CI (missing node types). The API key is protected now. Fixed the schema errors of the configuration

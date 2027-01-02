@@ -137,6 +137,7 @@ interface ForecastWeatherResult {
     windDirectionText: string;
     windSpeed: number;
     precipitation: number | null;
+    precipitationChance?: number | null;
 }
 
 interface CurrentWeatherResult extends ForecastWeatherResult {
@@ -294,7 +295,7 @@ class Openweathermap extends Adapter {
     }
 
     sleep(ms: number): Promise<void> {
-        return new Promise(resolve => setTimeout(() => !this.unloaded && resolve(), ms));
+        return new Promise(resolve => this.setTimeout(() => !this.unloaded && resolve(), ms));
     }
 
     async onReady(): Promise<void> {
@@ -518,6 +519,11 @@ class Openweathermap extends Adapter {
         }
         result.precipitation = (result.precipitationRain || 0) + (result.precipitationSnow || 0);
 
+        // the API delivers 0..1
+        if (typeof result.precipitationChance === 'number') {
+            result.precipitationChance = Math.round(result.precipitationChance * 100);
+        }
+
         result.icon = result.icon ? `https://openweathermap.org/img/w/${result.icon}.png` : null;
 
         if (result.sunrise) {
@@ -567,6 +573,7 @@ class Openweathermap extends Adapter {
             windDirectionText?: string;
             windSpeed?: number;
             precipitation?: number | null;
+            precipitationChance?: number;
         } = {};
         for (let i = 0; i < sum.length; i++) {
             if (new Date(sum[i].date).getHours() >= 12) {
@@ -637,6 +644,11 @@ class Openweathermap extends Adapter {
             if (sum[i].windDirection !== null) {
                 result.windDirection += sum[i].windDirection;
                 counts.windDirection++;
+            }
+
+            const chance = sum[i].precipitationChance;
+            if (typeof chance === 'number' && (result.precipitationChance ?? -1) < chance) {
+                result.precipitationChance = chance;
             }
 
             if (result.windSpeed === undefined || result.windSpeed < sum[i].windSpeed) {

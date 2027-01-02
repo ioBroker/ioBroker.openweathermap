@@ -58,7 +58,11 @@ adapter 10.11.0 or newer). The forecast expires if there was no new answer of Op
 ## Changelog
 ### **WORK IN PROGRESS**
 * (@GermanBluefox) Added the forecasts of temperature, precipitation, wind speed and clouds in the common format for scripts and charts (`forecast.series.*`, role `json.forecast`)
+* (@GermanBluefox) Added the probability of precipitation for every day and period (#332)
+* (@GermanBluefox) Fixed: with imperial units the current precipitation was shown in inches, but the values are in mm
 * (@GermanBluefox) Fixed: a location like `file:/path/forecast.json` (answer of the API from a file, for tests) was never found
+* (@GermanBluefox) Adapter requires node.js >= 22.22.2 now
+* (@GermanBluefox) Updated packages (`@iobroker/adapter-core` 4.0)
 
 ### 2.3.1 (2026-12-23)
 * (@GermanBluefox) Fixed: the folders above the states of the forecast days and periods (`forecast.day1`, `forecast.period0`, ...) were missing, which the health check of admin reported

@@ -13,7 +13,7 @@
     "url": "https://github.com/ioBroker/ioBroker.openweathermap"
   },
   "engines": {
-    "node": ">=22.19.0"
+    "node": ">=22.22.2"
   },
   "keywords": [
     "ioBroker",
@@ -32,7 +32,7 @@
     "@iobroker/build-tools": "^4.0.0",
     "@iobroker/eslint-config": "^2.3.4",
     "@iobroker/testing": "^6.3.6",
-    "@iobroker/types": "^7.2.5",
+    "@iobroker/types": "^8.0.5",
     "@iobroker/vis-2-widgets-testing": "^2.0.1",
     "@iobroker/web-components": "^0.8.1",
     "@types/node": "^22.20.8",
@@ -53,7 +53,7 @@
     "test": "npm run test:unit && npm run test:package",
     "test-gui": "mocha ./test/*.gui.js --exit",
     "prepublishOnly": "node tasks.ts",
-    "check": "tsc --noEmit -p tsconfig.check.json",
+    "check": "tsc --noEmit -p tsconfig.json",
     "lint": "eslint -c eslint.config.mjs && cd src-widgets && npm run lint && cd ../src-admin && npm run lint && cd ../src-webcomponents && npm run lint",
     "build": "npm run tsc && node tasks.ts && iob-web-components sync-io-package",
     "build:wc": "node tasks.ts --wc",

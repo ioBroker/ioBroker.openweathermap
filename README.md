@@ -56,7 +56,7 @@ adapter 10.11.0 or newer). The forecast expires if there was no new answer of Op
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
-### **WORK IN PROGRESS**
+### 2.4.0 (2027-01-02)
 * (@GermanBluefox) Added the forecasts of temperature, precipitation, wind speed and clouds in the common format for scripts and charts (`forecast.series.*`, role `json.forecast`)
 * (@GermanBluefox) Added the probability of precipitation for every day and period (#332)
 * (@GermanBluefox) Fixed: with imperial units the current precipitation was shown in inches, but the values are in mm
@@ -83,10 +83,6 @@ adapter 10.11.0 or newer). The forecast expires if there was no new answer of Op
 
 ### 2.1.0 (2026-10-29)
 * (@GermanBluefox) Added settings for the icon size of the current weather and of the forecast days in the vis-2 widget
-
-### 2.0.4 (2026-10-22)
-* (@GermanBluefox) Fixed raw translation keys (e.g. openweathermap_Wed) in the widget with vis-2 2.15.x (#750)
-* (@GermanBluefox) The widget requires vis-2 2.20.2 or newer, if vis-2 is installed
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

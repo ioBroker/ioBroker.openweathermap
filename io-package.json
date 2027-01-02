@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "openweathermap",
-    "version": "2.3.1",
+    "version": "2.4.0",
     "news": {
+      "2.4.0": {
+        "en": "Added the forecasts of temperature, precipitation, wind speed and clouds in the common format for scripts and charts (`forecast.series.*`, role `json.forecast`)\nAdded the probability of precipitation for every day and period (#332)\nFixed: with imperial units the current precipitation was shown in inches, but the values are in mm\nAdapter requires node.js >= 22.22.2 now\nUpdated packages",
+        "de": "Vorhersagen für Temperatur, Niederschlag, Windgeschwindigkeit und Bewölkung im gemeinsamen Format für Skripte und Diagramme hinzugefügt (`forecast.series.*`, Rolle `json.forecast`)\nNiederschlagswahrscheinlichkeit für jeden Tag und Zeitraum hinzugefügt (#332)\nBehoben: Bei imperialen Einheiten wurde der aktuelle Niederschlag in Zoll angezeigt, die Werte sind aber in mm\nDer Adapter benötigt jetzt node.js >= 22.22.2\nPakete aktualisiert",
+        "ru": "Добавлены прогнозы температуры, осадков, скорости ветра и облачности в общем формате для скриптов и диаграмм (`forecast.series.*`, роль `json.forecast`)\nДобавлена вероятность осадков для каждого дня и периода (#332)\nИсправлено: при имперских единицах текущие осадки показывались в дюймах, хотя значения указаны в мм\nТеперь адаптеру требуется node.js >= 22.22.2\nОбновлены пакеты",
+        "pt": "Adicionadas as previsões de temperatura, precipitação, velocidade do vento e nuvens no formato comum para scripts e gráficos (`forecast.series.*`, função `json.forecast`)\nAdicionada a probabilidade de precipitação para cada dia e período (#332)\nCorrigido: com unidades imperiais, a precipitação atual era mostrada em polegadas, mas os valores estão em mm\nO adaptador requer agora node.js >= 22.22.2\nPacotes atualizados",
+        "nl": "Voorspellingen van temperatuur, neerslag, windsnelheid en bewolking toegevoegd in het gemeenschappelijke formaat voor scripts en grafieken (`forecast.series.*`, rol `json.forecast`)\nNeerslagkans toegevoegd voor elke dag en periode (#332)\nOpgelost: bij imperiale eenheden werd de huidige neerslag in inches getoond, maar de waarden zijn in mm\nDe adapter vereist nu node.js >= 22.22.2\nPakketten bijgewerkt",
+        "fr": "Ajout des prévisions de température, de précipitations, de vitesse du vent et de nébulosité dans le format commun pour les scripts et les graphiques (`forecast.series.*`, rôle `json.forecast`)\nAjout de la probabilité de précipitations pour chaque jour et chaque période (#332)\nCorrigé : avec les unités impériales, les précipitations actuelles étaient affichées en pouces alors que les valeurs sont en mm\nL'adaptateur nécessite désormais node.js >= 22.22.2\nPaquets mis à jour",
+        "it": "Aggiunte le previsioni di temperatura, precipitazioni, velocità del vento e nuvolosità nel formato comune per script e grafici (`forecast.series.*`, ruolo `json.forecast`)\nAggiunta la probabilità di precipitazioni per ogni giorno e periodo (#332)\nCorretto: con le unità imperiali le precipitazioni attuali erano mostrate in pollici, ma i valori sono in mm\nL'adattatore richiede ora node.js >= 22.22.2\nPacchetti aggiornati",
+        "es": "Se han añadido las previsiones de temperatura, precipitación, velocidad del viento y nubosidad en el formato común para scripts y gráficos (`forecast.series.*`, rol `json.forecast`)\nSe ha añadido la probabilidad de precipitación para cada día y período (#332)\nCorregido: con unidades imperiales, la precipitación actual se mostraba en pulgadas, pero los valores están en mm\nEl adaptador requiere ahora node.js >= 22.22.2\nPaquetes actualizados",
+        "pl": "Dodano prognozy temperatury, opadów, prędkości wiatru i zachmurzenia we wspólnym formacie dla skryptów i wykresów (`forecast.series.*`, rola `json.forecast`)\nDodano prawdopodobieństwo opadów dla każdego dnia i okresu (#332)\nNaprawiono: przy jednostkach imperialnych bieżące opady były pokazywane w calach, choć wartości są w mm\nAdapter wymaga teraz node.js >= 22.22.2\nZaktualizowano pakiety",
+        "uk": "Додано прогнози температури, опадів, швидкості вітру та хмарності у спільному форматі для скриптів і діаграм (`forecast.series.*`, роль `json.forecast`)\nДодано ймовірність опадів для кожного дня та періоду (#332)\nВиправлено: за імперських одиниць поточні опади показувалися в дюймах, хоча значення вказано в мм\nТепер адаптеру потрібен node.js >= 22.22.2\nОновлено пакети",
+        "zh-cn": "新增温度、降水、风速和云量的预报，采用供脚本和图表使用的通用格式（`forecast.series.*`，角色 `json.forecast`）\n新增每天和每个时段的降水概率 (#332)\n已修复：使用英制单位时，当前降水量以英寸显示，但实际数值的单位是毫米\n适配器现在需要 node.js >= 22.22.2\n更新了软件包"
+      },
       "2.3.1": {
         "en": "Fixed: the folders above the states of the forecast days and periods (`forecast.day1`, `forecast.period0`, ...) were missing, which the health check of admin reported\nHosts like Aura can list the web component before the adapter is installed (short form of the manifest in `common.webComponents`)\nCorrected state roles according to the ioBroker role catalogue (#776)\nUpdated packages",
         "de": "Behoben: Die Ordner über den Zuständen der Vorhersagetage und -zeiträume (`forecast.day1`, `forecast.period0`, ...) fehlten, was der Health-Check von admin gemeldet hat\nHosts wie Aura können die Web-Komponente auflisten, bevor der Adapter installiert ist (Kurzform des Manifests in `common.webComponents`)\nRollen der Zustände gemäß dem ioBroker-Rollenkatalog korrigiert (#776)\nPakete aktualisiert",
@@ -80,19 +93,6 @@
         "pl": "Zaktualizowane pakiety",
         "uk": "Оновлені пакети",
         "zh-cn": "更新的软件包"
-      },
-      "2.0.2": {
-        "en": "Updated packages\nAdmin 7.6.20+ is required. Fixed the build on CI (missing node types). The API key is protected now. Fixed the schema errors of the configuration",
-        "de": "Neue Pakete\nAdmin 7.6.20+ ist nötig. CI-Build behoben (fehlende Knotentypen). Der API-Key ist nun geschützt. Schemafehler der Konfiguration behoben",
-        "ru": "Обновленные пакеты\nТребуется администратор версии 7.6.20+. Исправлена сборка на CI (отсутствовали типы узлов). Ключ API теперь защищен. Исправлены ошибки схемы конфигурации",
-        "pt": "Pacotes novos\nRequer o Admin 7.6.20+. Corrigido o uso do CI (sem tipos de nós). A API já está protegida. Corrigido o erro de esquema da configuração",
-        "nl": "Bijgewerkte pakketten\nAdmin 7.6.20+ is vereist. De build on CI is opgelost (ontbrekende knooppunttypes). De API-sleutel is nu beschermd. De schemafouten in de configuratie opgelost",
-        "fr": "Packages mis à jour\nAdmin 7.6.20+ est requis. Correction du build sur CI (nœuds manquants). La clé API est désormais protégée. Correction des erreurs de configuration",
-        "it": "Pacchi nuovi\nServe Admin 7.6.20+. Risolto il bug su CI (tipi di nodi mancanti). L'API key è ora protetta. Risolti gli errori di configurazione",
-        "es": "Paquetes nuevos\nSe necesita Admin 7.6.20+. Se corrigió la base de CI (faltan tipos de nodos). La clave API ya está protegida. Corregió los errores de esquema de la configuración",
-        "pl": "Zaktualizowane pakiety\nWymagany jest Admin 7.6.20+. Naprawiono kompilację na CI (brakujące typy węzłów). Klucz API jest teraz chroniony. Naprawiono błędy schematu konfiguracji",
-        "uk": "Оновлені пакети\nАдміністратор 7.6.20+ обов'язковий. Виправлено збірку на CI (відсутні типи вузлів). Ключ API тепер захищений. Виправлені помилки схеми конфігурації",
-        "zh-cn": "更新的软件包\n需要管理员 7.6.20+。修复了 CI 上的构建（缺少节点类型）。API 密钥现已受到保护。修复了配置的架构错误"
       }
     },
     "titleLang": {

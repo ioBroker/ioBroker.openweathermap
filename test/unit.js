@@ -88,6 +88,27 @@ describe('objects of the forecast', () => {
         assert.equal(objects[`${NAMESPACE}.forecast.day0`], day0);
     });
 
+    it('store the probability of precipitation in %, and the highest one for the day', async () => {
+        const { adapter, objects } = createAdapter();
+        const states = connect(adapter, objects);
+        const answer = JSON.parse(JSON.stringify(require('./lib/forecast.json')));
+        // three periods of the same day, whatever the time zone is
+        const noon = new Date(2027, 0, 2, 12).getTime() / 1000;
+        answer.list = [{ pop: 0.2 }, { pop: 0.567 }, {}].map((pop, i) => ({ ...answer.list[0], dt: noon + i * 10800, ...pop }));
+        answer.list.push({ ...answer.list[0], dt: noon + 86400, pop: 0 });
+        await adapter.parseForecast(answer);
+
+        assert.equal(states['forecast.period0.precipitationChance'], 20);
+        assert.equal(states['forecast.period1.precipitationChance'], 57);
+        assert.equal(states['forecast.period2.precipitationChance'], null);
+        assert.equal(states['forecast.day0.precipitationChance'], 57);
+        assert.equal(states['forecast.day1.precipitationChance'], 0);
+        assert.equal(
+            objects[`${NAMESPACE}.forecast.day1.precipitationChance`].common.role,
+            'value.precipitation.forecast.1',
+        );
+    });
+
     it('store the forecast in the common format', async () => {
         const { parseForecast, selectForecast } = require('@iobroker/adapter-core/forecast');
         const { adapter, objects } = createAdapter();

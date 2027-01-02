@@ -609,7 +609,7 @@
       },
       "native": {
         "metric": "mm",
-        "imperial": "in",
+        "imperial": "mm",
         "type": "current"
       }
     },
@@ -628,7 +628,7 @@
       "native": {
         "path": "rain.1h",
         "metric": "mm",
-        "imperial": "in",
+        "imperial": "mm",
         "type": "current"
       }
     },
@@ -647,7 +647,7 @@
       "native": {
         "path": "snow.1h",
         "metric": "mm",
-        "imperial": "in",
+        "imperial": "mm",
         "type": "current"
       }
     },
@@ -846,7 +846,7 @@
       },
       "native": {
         "metric": "mm",
-        "imperial": "in",
+        "imperial": "mm",
         "type": "forecast"
       }
     },
@@ -865,7 +865,7 @@
       "native": {
         "path": "rain.3h",
         "metric": "mm",
-        "imperial": "in",
+        "imperial": "mm",
         "type": "forecast"
       }
     },
@@ -884,7 +884,26 @@
       "native": {
         "path": "snow.3h",
         "metric": "mm",
-        "imperial": "in",
+        "imperial": "mm",
+        "type": "forecast"
+      }
+    },
+    {
+      "_id": "forecast.day0.precipitationChance",
+      "type": "state",
+      "common": {
+        "name": "Probability of precipitation",
+        "type": "number",
+        "role": "value.precipitation.forecast.0",
+        "read": true,
+        "write": false,
+        "unit": "%",
+        "min": 0,
+        "max": 100,
+        "desc": "Forecast for probability of precipitation in %"
+      },
+      "native": {
+        "path": "pop",
         "type": "forecast"
       }
     },

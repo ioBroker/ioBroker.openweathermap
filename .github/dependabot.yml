@@ -49,3 +49,18 @@ updates:
       versioning-strategy: 'increase'
       cooldown:
           default-days: 7
+
+    - package-ecosystem: 'npm'
+      directory: '/src-webcomponents'
+      schedule:
+          interval: 'cron'
+          timezone: 'Europe/Berlin'
+          cronjob: '36 2 17 * *'
+      open-pull-requests-limit: 20
+      versioning-strategy: 'increase'
+      cooldown:
+          default-days: 7
+      ignore:
+          - dependency-name: '@types/node'
+            update-types:
+                - 'version-update:semver-major'

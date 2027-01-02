@@ -62,7 +62,7 @@ Four independent builds live in this repo:
 - `native.type` — `current` (from `/data/2.5/weather`) or `forecast` (from `/data/2.5/forecast`)
 - `native.metric` / `native.imperial` — unit per unit system; `checkUnits()` rewrites `common.unit` at runtime
 
-At startup `onReady()` calls `getStatesOf('forecast')` and splits the *existing* objects into `currentIds` / `forecastIds`, then `extractValues()` walks each `native.path`. **Adding a plain API value = adding an instanceObject; no code change.** Only derived values need code in `main.ts`: `precipitation` (rain+snow), the `icon` URL, `date`/`sunrise`/`sunset` (s → ms), `day`/`day_short` (localized weekday from `date`), `windDirectionText`.
+At startup `onReady()` calls `getStatesOf('forecast')` and splits the *existing* objects into `currentIds` / `forecastIds`, then `extractValues()` walks each `native.path`. **Adding a plain API value = adding an instanceObject; no code change.** Only derived values need code in `main.ts`: `precipitation` (rain+snow), `precipitationChance` (`pop` 0..1 → %), the `icon` URL, `date`/`sunrise`/`sunset` (s → ms), `day`/`day_short` (localized weekday from `date`), `windDirectionText`.
 
 Only `forecast.day0.*` objects exist in `io-package.json`. `forecast.day1..N` and `forecast.periodN` objects are **cloned at runtime** in `processTasks()` from the matching day0 object, rewriting the trailing `.0` in `common.role` to `.N`. A new forecast state therefore only has to be declared once, under `day0`.
 
@@ -71,7 +71,7 @@ Only `forecast.day0.*` objects exist in `io-package.json`. `forecast.day1..N` an
 The API returns 3-hour periods; `parseForecast()` groups them by calendar day and `calculateAverage()` reduces each group:
 
 - averaged: clouds, humidity, pressure, visibility, windDirection
-- extremes: `temperatureMin` (min), `temperatureMax` (max), `temperatureFeel` (min), `windSpeed` (max)
+- extremes: `precipitationChance` (max), `temperatureMin` (min), `temperatureMax` (max), `temperatureFeel` (min), `windSpeed` (max)
 - **summed, deliberately not averaged**: `precipitationRain`, `precipitationSnow` (they `continue` past the division loop)
 - taken from the first period after 12:00, with the last period as fallback: icon, state, title, date, day, day_short, windDirectionText
 

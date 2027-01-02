@@ -29,7 +29,14 @@ describe('objects of the forecast', () => {
         class Adapter {
             log = { debug: () => {}, info: () => {}, warn: () => {}, error: message => assert.fail(message) };
         }
-        require.cache[adapterCore] = { id: adapterCore, filename: adapterCore, loaded: true, exports: { Adapter } };
+        // this part of the module works without js-controller
+        const Forecast = require('@iobroker/adapter-core/forecast');
+        require.cache[adapterCore] = {
+            id: adapterCore,
+            filename: adapterCore,
+            loaded: true,
+            exports: { Adapter, Forecast },
+        };
         delete require.cache[main];
     });
 
@@ -52,6 +59,8 @@ describe('objects of the forecast', () => {
             objects[`${NAMESPACE}.${id}`] ||= obj;
         };
         adapter.extendObjectAsync = async () => {};
+        adapter.namespace = NAMESPACE;
+        adapter.getStateAsync = async id => (id in states ? { val: states[id] } : null);
         adapter.setStateAsync = async (id, val) => {
             states[id] = val;
         };
@@ -77,5 +86,74 @@ describe('objects of the forecast', () => {
         assert.equal(objects[`${NAMESPACE}.forecast.period39`].common.name.en, 'Forecast for period 39 (3 hours)');
         // the channel of io-package.json stays as it is
         assert.equal(objects[`${NAMESPACE}.forecast.day0`], day0);
+    });
+
+    it('store the forecast in the common format', async () => {
+        const { parseForecast, selectForecast } = require('@iobroker/adapter-core/forecast');
+        const { adapter, objects } = createAdapter();
+        const states = connect(adapter, objects);
+        await adapter.parseForecast(JSON.parse(JSON.stringify(require('./lib/forecast.json'))));
+
+        assert.equal(objects[`${NAMESPACE}.forecast.series`].type, 'folder');
+        for (const [name, unit] of [
+            ['temperature', '°C'],
+            ['precipitation', 'mm/h'],
+            ['windSpeed', 'm/s'],
+            ['clouds', '%'],
+        ]) {
+            assert.equal(objects[`${NAMESPACE}.forecast.series.${name}`].common.role, 'json.forecast');
+            const forecast = parseForecast(states[`forecast.series.${name}`]);
+            assert.equal(forecast.unit, unit);
+            assert.equal(selectForecast(forecast, { start: forecast.points[0].start }).status, 'ok', 'no gaps');
+        }
+    });
+});
+
+describe('forecast series', () => {
+    const { getForecastSeries } = require('../build/forecastSeries');
+    const HOUR = 3_600_000;
+    const T = Date.UTC(2027, 0, 2, 12);
+    const entry = (hours, rest) => ({
+        dt: (T + hours * HOUR) / 1000,
+        main: { temp: 5 },
+        wind: { speed: 2 },
+        clouds: { all: 50 },
+        ...rest,
+    });
+
+    it('rain is the amount of the 3 hours before the time', () => {
+        const { precipitation } = getForecastSeries(
+            [entry(0, { rain: { '3h': 3 } }), entry(3, { rain: { '3h': 1.5 }, snow: { '3h': 0.3 } }), entry(6)],
+            false,
+            T,
+        );
+        assert.deepEqual(precipitation.points, [
+            { start: T - 3 * HOUR, end: T, value: 1 },
+            { start: T, end: T + 3 * HOUR, value: 0.6 },
+            { start: T + 3 * HOUR, end: T + 6 * HOUR, value: 0 },
+        ]);
+    });
+
+    it('the temperature applies around the time, and there is a value for now', () => {
+        const { temperature } = getForecastSeries(
+            [entry(0, { main: { temp: -1 } }), entry(3, { main: { temp: 4 } })],
+            false,
+            T,
+        );
+        assert.deepEqual(temperature.points, [
+            { start: T - 3 * HOUR, end: T - 1.5 * HOUR, value: -1 },
+            { start: T - 1.5 * HOUR, end: T + 1.5 * HOUR, value: -1 },
+            { start: T + 1.5 * HOUR, end: T + 4.5 * HOUR, value: 4 },
+        ]);
+    });
+
+    it('a missing value leaves a gap, and imperial units do not change the unit of the rain', () => {
+        const series = getForecastSeries([entry(0), entry(3, { main: {} }), entry(6)], true, T);
+        assert.equal(series.temperature.points.length, 3);
+        assert.equal(series.temperature.points[2].start, T + 4.5 * HOUR);
+        assert.deepEqual(
+            [series.temperature.unit, series.windSpeed.unit, series.precipitation.unit],
+            ['°F', 'mph', 'mm/h'],
+        );
     });
 });

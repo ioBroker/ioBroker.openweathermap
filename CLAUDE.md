@@ -75,6 +75,12 @@ The API returns 3-hour periods; `parseForecast()` groups them by calendar day an
 - **summed, deliberately not averaged**: `precipitationRain`, `precipitationSnow` (they `continue` past the division loop)
 - taken from the first period after 12:00, with the last period as fallback: icon, state, title, date, day, day_short, windDirectionText
 
+### Forecast series
+
+`src/forecastSeries.ts` converts the same answer into the common format for forecasts (`Forecast` of adapter-core, states
+`forecast.series.*`, created by `setForecast()`). `dt` has two meanings there: temperature, wind and clouds are the
+values at this moment, rain and snow are the amount of the 3 hours **before** it.
+
 ### Runtime model
 
 Scheduled adapter (cron): one fetch, then `end()` terminates the instance. On first start a default schedule (`11 * * * *` / `*/15 * * * *`) is rewritten to a random minute and the instance restarts, plus a random 0-30 s delay — both spread API load across users, so don't "simplify" them away.

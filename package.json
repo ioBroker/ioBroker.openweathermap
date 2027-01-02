@@ -22,7 +22,7 @@
     "openweathermap"
   ],
   "dependencies": {
-    "@iobroker/adapter-core": "^3.5.0",
+    "@iobroker/adapter-core": "^4.0.0",
     "axios": "^1.23.0"
   },
   "devDependencies": {

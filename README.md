@@ -37,10 +37,29 @@ host. Settings: the instance, a title, what to show (all, only the current weath
 days (1-6), and optionally the IDs of a real temperature and humidity sensor. The units follow the instance setting
 (metric or imperial). The icon sizes of the vis-2 widget are not needed: the icons scale with the box.
 
+## Forecasts for scripts and charts
+The folder `forecast.series` has the forecast of the next five days a second time, as four states in the common format
+of ioBroker for forecasts (role `json.forecast`):
+
+| State                           | Values                                                             |
+|---------------------------------|--------------------------------------------------------------------|
+| `forecast.series.temperature`   | Temperature in °C or °F                                            |
+| `forecast.series.precipitation` | Rain and snow in mm/h, the mean of 3 hours. Also in imperial units |
+| `forecast.series.windSpeed`     | Wind speed in m/s or mph                                           |
+| `forecast.series.clouds`        | Cloudiness in %                                                    |
+
+Every value has the time from which and up to which it applies. Scripts read them with `getForecast` (JavaScript
+adapter 10.11.0 or newer). The forecast expires if there was no new answer of OpenWeatherMap for 12 hours.
+
 <!--
+	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Added the forecasts of temperature, precipitation, wind speed and clouds in the common format for scripts and charts (`forecast.series.*`, role `json.forecast`)
+* (@GermanBluefox) Fixed: a location like `file:/path/forecast.json` (answer of the API from a file, for tests) was never found
+
 ### 2.3.1 (2026-12-23)
 * (@GermanBluefox) Fixed: the folders above the states of the forecast days and periods (`forecast.day1`, `forecast.period0`, ...) were missing, which the health check of admin reported
 * (@GermanBluefox) Added the short form of the web component manifests (tag, name, icon, size) to `common.webComponents`, so that hosts like Aura can list the components before the adapter is installed; the build writes it with `iob-web-components sync-io-package`

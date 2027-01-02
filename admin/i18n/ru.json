@@ -5,7 +5,6 @@
     "Language": "Язык",
     "No weather data yet. The preview appears after the first successful request.": "Данных о погоде пока нет. Предпросмотр появится после первого успешного запроса.",
     "Place": "Место",
-    "Send missing translations to iobroker.net": "Отправить недостающие переводы на iobroker.net",
     "Use english metric system": "Используйте английскую метрическую систему (°F, мили)",
     "Weather preview": "Предпросмотр погоды"
 }

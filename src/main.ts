@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import axios, { type AxiosRequestConfig } from 'axios';
-import { Adapter, type AdapterOptions } from '@iobroker/adapter-core';
+import { Adapter, Forecast, type AdapterOptions } from '@iobroker/adapter-core';
+import { getForecastSeries, type ForecastSeriesName } from './forecastSeries';
 import type { OpenWeatherMapAdapterConfig } from './types';
 
 interface Task {
@@ -183,6 +184,77 @@ const FOLDER_NAMES: Record<'day' | 'period', Record<ioBroker.Languages, string>>
     },
 };
 
+/** Name of the folder with the forecasts in the common format */
+const SERIES_FOLDER_NAME: Record<ioBroker.Languages, string> = {
+    en: 'Forecasts as JSON',
+    de: 'Vorhersagen als JSON',
+    ru: 'Прогнозы в формате JSON',
+    pt: 'Previsões como JSON',
+    nl: 'Voorspellingen als JSON',
+    fr: 'Prévisions au format JSON',
+    it: 'Previsioni in formato JSON',
+    es: 'Previsiones como JSON',
+    pl: 'Prognozy w formacie JSON',
+    uk: 'Прогнози у форматі JSON',
+    'zh-cn': 'JSON 格式的预报',
+};
+
+/** Names of the states with the forecasts in the common format */
+const SERIES_NAMES: Record<ForecastSeriesName, Record<ioBroker.Languages, string>> = {
+    temperature: {
+        en: 'Temperature forecast',
+        de: 'Temperaturvorhersage',
+        ru: 'Прогноз температуры',
+        pt: 'Previsão da temperatura',
+        nl: 'Temperatuurvoorspelling',
+        fr: 'Prévision de la température',
+        it: 'Previsione della temperatura',
+        es: 'Previsión de la temperatura',
+        pl: 'Prognoza temperatury',
+        uk: 'Прогноз температури',
+        'zh-cn': '温度预报',
+    },
+    precipitation: {
+        en: 'Precipitation forecast',
+        de: 'Niederschlagsvorhersage',
+        ru: 'Прогноз осадков',
+        pt: 'Previsão da precipitação',
+        nl: 'Neerslagvoorspelling',
+        fr: 'Prévision des précipitations',
+        it: 'Previsione delle precipitazioni',
+        es: 'Previsión de las precipitaciones',
+        pl: 'Prognoza opadów',
+        uk: 'Прогноз опадів',
+        'zh-cn': '降水预报',
+    },
+    windSpeed: {
+        en: 'Wind speed forecast',
+        de: 'Vorhersage der Windgeschwindigkeit',
+        ru: 'Прогноз скорости ветра',
+        pt: 'Previsão da velocidade do vento',
+        nl: 'Voorspelling van de windsnelheid',
+        fr: 'Prévision de la vitesse du vent',
+        it: 'Previsione della velocità del vento',
+        es: 'Previsión de la velocidad del viento',
+        pl: 'Prognoza prędkości wiatru',
+        uk: 'Прогноз швидкості вітру',
+        'zh-cn': '风速预报',
+    },
+    clouds: {
+        en: 'Cloudiness forecast',
+        de: 'Bewölkungsvorhersage',
+        ru: 'Прогноз облачности',
+        pt: 'Previsão da nebulosidade',
+        nl: 'Bewolkingsvoorspelling',
+        fr: 'Prévision de la nébulosité',
+        it: 'Previsione della nuvolosità',
+        es: 'Previsión de la nubosidad',
+        pl: 'Prognoza zachmurzenia',
+        uk: 'Прогноз хмарності',
+        'zh-cn': '云量预报',
+    },
+};
+
 class Openweathermap extends Adapter {
     declare config: OpenWeatherMapAdapterConfig;
     currentIds: ioBroker.StateObject[] = [];
@@ -318,7 +390,7 @@ class Openweathermap extends Adapter {
             await this.checkUnits();
 
             if (this.config.location.startsWith('file:')) {
-                const json = JSON.parse(readFileSync(this.config.location, 'utf-8'));
+                const json = JSON.parse(readFileSync(this.config.location.substring('file:'.length), 'utf-8'));
                 await this.parseForecast(json);
                 this.end();
             } else {
@@ -655,6 +727,35 @@ class Openweathermap extends Adapter {
             await this.calculateAverage(sum, day);
         }
         await this.processTasks();
+        await this.storeForecastSeries(data.list);
+    }
+
+    /**
+     * Store the forecast a second time in the common format (role `json.forecast`), which scripts and charts can read
+     * without knowing this adapter.
+     *
+     * @param list entries of the answer
+     */
+    async storeForecastSeries(list: OpenWeatherMapForecastDay[]): Promise<void> {
+        if (this.unloaded) {
+            return;
+        }
+        try {
+            // a folder and not a channel for the same reason as in `createForecastFolder`
+            await this.setObjectNotExistsAsync('forecast.series', {
+                type: 'folder',
+                common: { name: SERIES_FOLDER_NAME },
+                native: {},
+            });
+            const series = getForecastSeries(list, this.config.imperial, Date.now());
+            for (const name of Object.keys(series) as ForecastSeriesName[]) {
+                await Forecast.setForecast(this, `forecast.series.${name}`, series[name], {
+                    name: SERIES_NAMES[name],
+                });
+            }
+        } catch (e) {
+            this.log.warn(`Cannot store the forecast series: ${(e as Error).message}`);
+        }
     }
 
     requestCurrent(queryParams: {

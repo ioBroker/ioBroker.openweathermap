@@ -12,16 +12,16 @@
 
 **This adapter uses Sentry libraries to automatically report exceptions and code errors to the developers.** For more details and for information how to disable the error reporting see [Sentry-Plugin Documentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)! Sentry reporting is used starting with js-controller 3.0.
 
-Fetches 5 days weather forecast from [https://openweathermap.org/](openweathermap.org)
+Fetches the current weather and the 5-day weather forecast from [openweathermap.org](https://openweathermap.org/).
 
-You need an api key to access the data. The api key you can get for free after registration [here](https://home.openweathermap.org/api_keys).
+An API key is needed to access the data. The API key is free after registration [here](https://home.openweathermap.org/api_keys). A new API key can take up to 2 hours to be activated.
 
 ## vis-2 widget
 The widget "Weather" shows the current weather and the forecast for up to six days. The button "i" opens a dialog
 with more details (wind, pressure, precipitation). The temperature and the humidity can be taken from a real sensor
 instead of OpenWeatherMap (settings "Current temperature ID" and "Current humidity ID").
 
-The size of the icons is set with "Icon size (current)" and "Icon size (days)" in pixels. Empty values keep the
+The size of the icons is set with "Icon size (current weather)" and "Icon size (days)" in pixels. Empty values keep the
 default sizes.
 
 ![vis-2 widget](img/vis2-widget-weather.png)
@@ -63,6 +63,7 @@ adapter 10.11.0 or newer). The forecast expires if there was no new answer of Op
 * (@GermanBluefox) Fixed: a location like `file:/path/forecast.json` (answer of the API from a file, for tests) was never found
 * (@GermanBluefox) Adapter requires node.js >= 22.22.2 now
 * (@GermanBluefox) Updated packages (`@iobroker/adapter-core` 4.0)
+- (@Apollon77) Revised all texts and the translations
 
 ### 2.3.1 (2026-12-23)
 * (@GermanBluefox) Fixed: the folders above the states of the forecast days and periods (`forecast.day1`, `forecast.period0`, ...) were missing, which the health check of admin reported
